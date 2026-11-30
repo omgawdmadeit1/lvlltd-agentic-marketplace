@@ -14,7 +14,21 @@ const TYPES = {
   ".svg": "image/svg+xml",
   ".json": "application/json; charset=utf-8",
   ".css": "text/css; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
 };
+
+// Same paths the production rewrites send to the API, so local curl matches Content-Type.
+const DISCOVERY = new Set([
+  "/robots.txt",
+  "/llms.txt",
+  "/sitemap.xml",
+  "/openapi.json",
+  "/.well-known/api-catalog",
+  "/.well-known/x402",
+  "/.well-known/agent-card.json",
+  "/agent-card.json",
+]);
 
 function sendFile(res, filePath) {
   const ext = path.extname(filePath);
@@ -25,7 +39,12 @@ function sendFile(res, filePath) {
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url || "/", `http://127.0.0.1:${PORT}`);
-  if (url.pathname === "/api" || url.pathname.startsWith("/api/") || url.pathname === "/buy/success") {
+  if (
+    url.pathname === "/api" ||
+    url.pathname.startsWith("/api/") ||
+    url.pathname === "/buy/success" ||
+    DISCOVERY.has(url.pathname)
+  ) {
     handler(req, res);
     return;
   }

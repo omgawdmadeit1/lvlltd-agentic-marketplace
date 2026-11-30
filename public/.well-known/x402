@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "x402Version": 2,
+  "site": "https://agentic.lvlltd.com",
+  "settles_x402": false,
+  "resources": [],
+  "note": "This host does not speak x402. resources is empty on purpose: there is no payable x402 resource here. POST /api/payments/x402/confirm returns HTTP 402 not_a_settlement and does not unlock. Agents pay at https://lvlltd.com/api/pay. Humans buy the same two packs with a card for $0.99 at https://agentic.lvlltd.com/buy. Never pay 0xa00876513baa433ce2b58a5341fd06d2b6f9a6ed.",
+  "pay": "https://lvlltd.com/api/pay",
+  "x402_discovery": "https://lvlltd.com/.well-known/x402",
+  "proof": "https://lvlltd.com/api/proof",
+  "human": {
+    "url": "https://agentic.lvlltd.com/buy",
+    "rail": "card",
+    "amount_usd": "0.99",
+    "items": [
+      "x402 Merchant OS",
+      "Cold-Start Catalog Bootstrapper"
+    ]
+  },
+  "agent_usdc_on_lvlltd": {
+    "url": "https://lvlltd.com/api/pay",
+    "network": "eip155:8453",
+    "amount_usd": "0.099",
+    "payTo": "0x8E51309870394f79574452A52A3c916622f0c4d1",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "items": [
+      "https://lvlltd.com/api/pay/x402-merchant-operating-system",
+      "https://lvlltd.com/api/pay/cold-start-catalog-bootstrapper"
+    ]
+  }
+}

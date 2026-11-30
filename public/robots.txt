@@ -1,0 +1,16 @@
+# agentic.lvlltd.com — lvl X, Inc. / LVL LTD
+# Card checkout for two digital packs at $0.99. This host does not settle x402.
+# USDC payment: https://lvlltd.com/api/pay
+# USDC proof: https://lvlltd.com/api/proof
+
+User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=yes
+Allow: /
+Allow: /buy
+Allow: /llms.txt
+Allow: /sitemap.xml
+Allow: /openapi.json
+Allow: /api/
+Allow: /.well-known/
+
+Sitemap: https://agentic.lvlltd.com/sitemap.xml
