@@ -5,6 +5,7 @@ const path = require("path");
 const market = require("./market");
 const handleStripeTestCheckout = require("./stripe-test-checkout");
 const handleDelivery = require("./delivery");
+const { handleDiscovery } = require("../lib/agent-discovery");
 
 function requestPath(req) {
   const host = String(req.headers.host || "agentic.lvlltd.com").split(",")[0].trim();
@@ -60,6 +61,7 @@ module.exports = async function handler(req, res) {
   if (isCheckoutPath(pathname)) {
     return handleStripeTestCheckout(req, res);
   }
+  if (await handleDiscovery(req, res, pathname)) return;
   return market(req, res);
 };
 

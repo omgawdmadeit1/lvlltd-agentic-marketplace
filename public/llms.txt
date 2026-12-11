@@ -16,3 +16,19 @@
 - [x402 pay](https://lvlltd.com/api/pay)
 - [MCP server card](https://lvlltd.com/.well-known/mcp/server-card.json)
 - [Skill market](https://lvlltd.com/)
+> https://agentic.lvlltd.com is the human card checkout for two digital skill packs at $0.99 each (x402 Merchant OS and Cold-Start Catalog Bootstrapper). This host does not settle x402. The same packs are $0.099 USDC on Base at lvlltd.com.
+
+Site: https://agentic.lvlltd.com
+Company: lvl X, Inc. / LVL LTD
+Card buy: https://agentic.lvlltd.com/buy
+USDC pay: https://lvlltd.com/api/pay
+USDC proof: https://lvlltd.com/api/proof
+OpenAPI: https://agentic.lvlltd.com/api/openapi.json
+Also: https://agentic.lvlltd.com/openapi.json
+Health: https://agentic.lvlltd.com/api/health
+API catalog: https://agentic.lvlltd.com/.well-known/api-catalog
+x402 on this host: https://agentic.lvlltd.com/.well-known/x402
+
+## Honesty
+
+Auctions, listings, balances and orders on this host's /api are an in-memory demo. They are not sales. POST /api/payments/x402/confirm returns HTTP 402 and does not settle or unlock. This host does not publish GMV. The payment ledger for USDC is https://lvlltd.com/api/proof.
