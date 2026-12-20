@@ -13,11 +13,29 @@ test("agent card is served from the api and names the real settlement", () => {
   assert.equal(card.x402_on_this_host, "stub");
   assert.match(card.note, /0x8E51309870394f79574452A52A3c916622f0c4d1/);
   assert.match(card.note, /Never pay 0xa008/);
-  assert.match(card.music_download, /0xa00876513baa433ce2b58a5341fd06d2b6f9a6ed/);
-  assert.doesNotMatch(card.music_download, /payTo is 0x8E51/);
+  assert.equal(Object.prototype.hasOwnProperty.call(card, "music_download"), false);
+  assert.doesNotMatch(rd("api/agent-card.json"), /retired receiver|Do not pay https:\/\/music\.lvlltd\.com/);
+  assert.doesNotMatch(rd("api/agent-card.json"), /0xa00876513baa433ce2b58a5341fd06d2b6f9a6ed/);
   const vercel = JSON.parse(rd("vercel.json"));
   const sources = vercel.rewrites.map((r) => r.source);
   assert.ok(sources.includes("/.well-known/agent-card.json"));
   assert.ok(sources.includes("/agent-card.json"));
   assert.match(rd("api/index.js"), /isAgentCardPath/);
+});
+
+test("storefront UI labels the demo market and links real x402 settlement", () => {
+  for (const rel of ["index.html", "public/index.html"]) {
+    const html = rd(rel);
+    assert.doesNotMatch(html, /Live API · fee 3\.3%/);
+    assert.match(html, /Storefront demo/);
+    assert.match(html, /href="https:\/\/lvlltd\.com"/);
+    assert.match(html, /x402 Base USDC settles on/);
+  }
+  assert.equal(rd("index.html"), rd("public/index.html"));
+  for (const rel of ["app.bundle.js", "public/app.bundle.js", "public/app.js"]) {
+    const js = rd(rel);
+    assert.doesNotMatch(js, /Live API · fee 3\.3%/);
+    assert.match(js, /https:\/\/lvlltd\.com/);
+    assert.match(js, /Storefront demo/);
+  }
 });
