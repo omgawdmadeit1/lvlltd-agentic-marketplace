@@ -130,6 +130,16 @@ test("buy page keeps the $0.99 card links and states the $0.099 USDC price", () 
   assert.equal(buy, pub);
   assert.match(buy, /\$0\.99/);
   assert.match(buy, /The same packs are \$0\.099 USDC on Base/);
+  assert.equal(buy.match(/Buy \$0\.99 with card/g).length, 2);
+  assert.equal(buy.match(/Or pay \$0\.099 USDC on Base \(agents \/ wallets\)/g).length, 2);
+  assert.doesNotMatch(buy, /Or pay with a wallet \(USDC on Base\)/);
+  for (const rel of ["public/buy.md", "public/index.md"]) {
+    const md = fs.readFileSync(path.join(root, rel), "utf8");
+    assert.equal(md.match(/Buy \$0\.99 with card/g).length, 2, rel);
+    assert.equal(md.match(/Or pay \$0\.099 USDC on Base \(agents \/ wallets\)/g).length, 2, rel);
+    assert.match(md, /https:\/\/buy\.stripe\.com\/cNi9ATgaZ5UW4CD6mtgUM0b/, rel);
+    assert.match(md, /https:\/\/buy\.stripe\.com\/eVq7sL2k9fvw8ST8uBgUM0c/, rel);
+  }
   assert.match(buy, /https:\/\/buy\.stripe\.com\/cNi9ATgaZ5UW4CD6mtgUM0b/);
   assert.match(buy, /https:\/\/buy\.stripe\.com\/eVq7sL2k9fvw8ST8uBgUM0c/);
   assert.match(buy, /src="\/stripe-buy\.js"/);
