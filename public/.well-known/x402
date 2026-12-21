@@ -4,9 +4,11 @@
   "site": "https://agentic.lvlltd.com",
   "settles_x402": false,
   "resources": [],
-  "note": "This host does not speak x402. resources is empty on purpose: there is no payable x402 resource here. POST /api/payments/x402/confirm returns HTTP 402 not_a_settlement and does not unlock. Agents pay at https://lvlltd.com/api/pay. Humans buy the same two packs with a card for $0.99 at https://agentic.lvlltd.com/buy. Never pay 0xa00876513baa433ce2b58a5341fd06d2b6f9a6ed.",
+  "note": "This host does not speak x402. resources is empty on purpose: there is no payable x402 resource here. POST /api/payments/x402/confirm returns HTTP 402 not_a_settlement and does not unlock. Agents pay at https://lvlltd.com/api/pay. Canonical x402 discovery is https://lvlltd.com/.well-known/x402. Live Bazaar listings for payTo 0x8E51309870394f79574452A52A3c916622f0c4d1 are at https://lvlltd.com/api/bazaar. Humans buy the same two packs with a card for $0.99 at https://agentic.lvlltd.com/buy. Never pay 0xa00876513baa433ce2b58a5341fd06d2b6f9a6ed.",
   "pay": "https://lvlltd.com/api/pay",
   "x402_discovery": "https://lvlltd.com/.well-known/x402",
+  "bazaar": "https://lvlltd.com/api/bazaar",
+  "bazaar_merchant": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/merchant?payTo=0x8E51309870394f79574452A52A3c916622f0c4d1",
   "proof": "https://lvlltd.com/api/proof",
   "human": {
     "url": "https://agentic.lvlltd.com/buy",
