@@ -4,7 +4,6 @@
 # USDC proof: https://lvlltd.com/api/proof
 
 User-agent: *
-Content-Signal: ai-train=no, search=yes, ai-input=yes
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Allow: /buy

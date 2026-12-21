@@ -13,9 +13,10 @@ test("agent card is served from the api and names the real settlement", () => {
   assert.equal(card.x402_on_this_host, "stub");
   assert.match(card.note, /0x8E51309870394f79574452A52A3c916622f0c4d1/);
   assert.match(card.note, /Never pay 0xa008/);
-  assert.equal(Object.prototype.hasOwnProperty.call(card, "music_download"), false);
-  assert.doesNotMatch(rd("api/agent-card.json"), /retired receiver|Do not pay https:\/\/music\.lvlltd\.com/);
-  assert.doesNotMatch(rd("api/agent-card.json"), /0xa00876513baa433ce2b58a5341fd06d2b6f9a6ed/);
+  assert.match(card.music_download, /https:\/\/music\.lvlltd\.com\/api\/pay\?track=/);
+  assert.match(card.music_download, /0x8E51309870394f79574452A52A3c916622f0c4d1/);
+  assert.doesNotMatch(card.music_download, /Do not pay https:\/\/music\.lvlltd\.com\/api\/pay/);
+  assert.doesNotMatch(card.music_download, /retired receiver 0xa008/);
   const vercel = JSON.parse(rd("vercel.json"));
   const sources = vercel.rewrites.map((r) => r.source);
   assert.ok(sources.includes("/.well-known/agent-card.json"));

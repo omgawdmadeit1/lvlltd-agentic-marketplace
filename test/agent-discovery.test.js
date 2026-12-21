@@ -63,7 +63,7 @@ test("discovery routes are not the SPA and match the public files", async () => 
 
 test("robots.txt carries Content-Signal and does not hide /buy", async () => {
   const res = await get("/robots.txt");
-  assert.match(res.body, /Content-Signal: ai-train=no, search=yes, ai-input=yes/);
+  assert.match(res.body, /Content-Signal: search=yes, ai-input=yes, ai-train=no/);
   assert.match(res.body, /Sitemap: https:\/\/agentic\.lvlltd\.com\/sitemap\.xml/);
   assert.doesNotMatch(res.body, /^\s*Disallow:\s*\/buy\b/im);
   const sitemap = await get("/sitemap.xml");
@@ -94,11 +94,20 @@ test("x402 document points at lvlltd.com and does not invent a resource", async 
   assert.equal(doc.settles_x402, false);
   assert.deepEqual(doc.resources, []);
   assert.equal(doc.pay, "https://lvlltd.com/api/pay");
+  assert.equal(doc.x402_discovery, "https://lvlltd.com/.well-known/x402");
+  assert.equal(doc.bazaar, "https://lvlltd.com/api/bazaar");
+  assert.equal(
+    doc.bazaar_merchant,
+    "https://api.cdp.coinbase.com/platform/v2/x402/discovery/merchant?payTo=0x8E51309870394f79574452A52A3c916622f0c4d1"
+  );
   assert.equal(doc.human.url, "https://agentic.lvlltd.com/buy");
   assert.equal(doc.human.amount_usd, "0.99");
   assert.equal(doc.agent_usdc_on_lvlltd.amount_usd, "0.099");
+  assert.equal(doc.agent_usdc_on_lvlltd.payTo, "0x8E51309870394f79574452A52A3c916622f0c4d1");
   assert.equal(res.body.includes('"accepts"'), false);
   assert.match(doc.note, /not_a_settlement/);
+  assert.match(doc.note, /does not speak x402/);
+  assert.doesNotMatch(JSON.stringify(doc.resources), /agentic\.lvlltd\.com\/api\/pay/);
 });
 
 test("/api/proof is a pointer and not a fabricated ledger", async () => {
@@ -123,6 +132,16 @@ test("buy page keeps the $0.99 card links and states the $0.099 USDC price", () 
   assert.match(buy, /The same packs are \$0\.099 USDC on Base/);
   assert.match(buy, /https:\/\/buy\.stripe\.com\/cNi9ATgaZ5UW4CD6mtgUM0b/);
   assert.match(buy, /https:\/\/buy\.stripe\.com\/eVq7sL2k9fvw8ST8uBgUM0c/);
+  assert.match(buy, /src="\/stripe-buy\.js"/);
+  assert.doesNotMatch(buy, /src="\/stripe-test-buy\.js"/);
+  assert.equal(
+    fs.readFileSync(path.join(root, "public/stripe-buy.js"), "utf8"),
+    fs.readFileSync(path.join(root, "public/stripe-test-buy.js"), "utf8")
+  );
+  assert.equal(
+    fs.readFileSync(path.join(root, "stripe-buy.js"), "utf8"),
+    fs.readFileSync(path.join(root, "public/stripe-buy.js"), "utf8")
+  );
   const catalog = publicCatalog();
   assert.equal(catalog.listings.length, 2);
   for (const listing of catalog.listings) {
