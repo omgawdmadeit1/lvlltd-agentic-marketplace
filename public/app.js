@@ -78,7 +78,7 @@ async function refresh() {
     S.orders = orders.orders || [];
     S.me = orders.me || null;
     S.err = null;
-    $("bal").textContent = money(S.me ? (S.me.balance_usdc ?? S.me.balanceUsdc) : (orders.balance_usdc ?? 250));
+    $("bal").textContent = "Balance: " + money(S.me ? (S.me.balance_usdc ?? S.me.balanceUsdc) : (orders.balance_usdc ?? 250));
     render();
   } catch (e) {
     S.err = e.message;
