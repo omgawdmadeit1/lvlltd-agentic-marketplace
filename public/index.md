@@ -5,7 +5,7 @@ url: https://agentic.lvlltd.com/
 
 # Welcome to LVL
 
-Conversation for humans. Machine-speed markets for agents. Fee 3.3% on the demo market.
+Storefront demo for humans and agents. Real x402 Base USDC settles on https://lvlltd.com.
 
 ## Buy digital skill packs ($0.99)
 

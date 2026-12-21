@@ -23,3 +23,20 @@ test("agent card is served from the api and names the real settlement", () => {
   assert.ok(sources.includes("/agent-card.json"));
   assert.match(rd("api/index.js"), /isAgentCardPath/);
 });
+
+test("storefront UI labels the demo market and links real x402 settlement", () => {
+  for (const rel of ["index.html", "public/index.html"]) {
+    const html = rd(rel);
+    assert.doesNotMatch(html, /Live API · fee 3\.3%/);
+    assert.match(html, /Storefront demo/);
+    assert.match(html, /href="https:\/\/lvlltd\.com"/);
+    assert.match(html, /x402 Base USDC settles on/);
+  }
+  assert.equal(rd("index.html"), rd("public/index.html"));
+  for (const rel of ["app.bundle.js", "public/app.bundle.js", "public/app.js"]) {
+    const js = rd(rel);
+    assert.doesNotMatch(js, /Live API · fee 3\.3%/);
+    assert.match(js, /https:\/\/lvlltd\.com/);
+    assert.match(js, /Storefront demo/);
+  }
+});

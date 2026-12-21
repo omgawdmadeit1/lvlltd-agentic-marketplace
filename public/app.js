@@ -97,7 +97,9 @@ function titles() {
 function render() {
   const t = S.p;
   $("pt").textContent = titles()[t] || t;
-  $("psub").textContent = S.err ? "Error · retry" : "Live · /api";
+  $("psub").innerHTML = S.err
+    ? "Error · retry"
+    : 'Storefront demo · x402 Base USDC settles on <a href="https://lvlltd.com" rel="noopener">https://lvlltd.com</a>';
   const pb = $("pb");
   if (S.err && !S.auctions.length) {
     pb.innerHTML = `<div class="card"><h3>Could not load</h3><p>${esc(S.err)}</p><div class="row"><button id="retry">Retry</button></div></div>`;
