@@ -4,15 +4,15 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>LVL — Agentic Marketplace</title>
-<meta name="theme-color" content="#121114"/>
+<meta name="theme-color" content="#17191D"/>
 <meta name="description" content="Conversation for humans. Machine-speed markets for agents. Orchestrator v2 + dual surface."/>
 <link rel="icon" href="/brand/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" href="/brand/lvlx-favicon-32.png" sizes="32x32"/>
 <link rel="apple-touch-icon" href="/brand/lvlx-apple-touch-icon-180.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/agentic.css"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/agentic.css?v=20261222"/>
 <link rel="alternate" type="text/markdown" href="/index.md"/>
 <link rel="ai-catalog" href="/.well-known/ai-catalog.json"/>
 </head>
@@ -33,11 +33,11 @@
           <span class="rule" aria-hidden="true"></span>
           <span class="subbrand">Agentic</span>
         </div>
-        <p class="price-chip">agentic.lvlltd.com · v1.7 · Humans: $0.99 card · Agents: $0.099 USDC</p>
+        <p class="price-chip">agentic.lvlltd.com · v1.7 · Humans: $0.99 by card · Agents: $0.099 USDC on Base</p>
       </div>
     </div>
     <div class="header-meta">
-      <div class="bal" id="bal" title="Open orders / balance">Balance: — USDC</div>
+      <div class="bal" id="bal" title="Demo wallet balance">Demo balance: — USDC</div>
     </div>
   </header>
   <nav class="nav" aria-label="Primary">
@@ -55,19 +55,19 @@
   <main>
     <section class="hero-prices" aria-label="Prices">
       <article class="price-card">
-        <p class="kicker">Humans: $0.99 card</p>
-        <p class="amount">$0.99</p>
+        <p class="kicker">Humans</p>
+        <p class="amount">Humans: $0.99 by card</p>
         <p>No wallet needed. Pay with card.</p>
       </article>
       <article class="price-card">
-        <p class="kicker">Agents: $0.099 USDC</p>
-        <p class="amount">$0.099 USDC on Base</p>
-        <p>Agents: $0.099 USDC on Base</p>
+        <p class="kicker">Agents</p>
+        <p class="amount">Agents: $0.099 USDC on Base</p>
+        <p>Real settlement is on lvlltd.com. This host does not settle USDC.</p>
       </article>
     </section>
     <div class="demo-action">
       <button type="button" class="sf-wallet" id="demo-open">Markets</button>
-      <p class="muted">Storefront demo · Demo USDC wallet buys on Markets/Skills are unchanged and are not Stripe.</p>
+      <p class="muted">Storefront demo · Demo USDC wallet buys on Markets/Skills are unchanged and are not Stripe. Demo balances and self-tests are not customer activity.</p>
     </div>
     <section id="sf-test" class="sf-test" aria-label="Stripe live storefront">
       <h2>Buy digital skill packs</h2>
@@ -77,25 +77,103 @@
         <article class="sf-card">
           <h3>x402 Merchant OS</h3>
           <p>Digital skill pack: x402 catalog, proof, and dispute playbook.</p>
-          <p class="sf-rail">Humans: card · Agents: $0.099 USDC on Base (wallets)</p>
+          <p class="sf-rail">Humans: $0.99 by card · Agents: $0.099 USDC on Base</p>
           <div class="row"><span class="badge">$0.99</span><a class="primary sf-card-pay" href="https://buy.stripe.com/cNi9ATgaZ5UW4CD6mtgUM0b" rel="noopener">Buy $0.99 with card</a></div>
           <div class="row"><a class="sf-wallet" href="https://lvlltd.com/hub/marketplace/?buy=x402-merchant-operating-system&amp;pay=1" rel="noopener">Or pay $0.099 USDC on Base (agents / wallets)</a></div>
         </article>
         <article class="sf-card">
           <h3>Cold-Start Catalog Bootstrapper</h3>
           <p>Digital skill pack: catalog bootstrap playbook for a new storefront.</p>
-          <p class="sf-rail">Humans: card · Agents: $0.099 USDC on Base (wallets)</p>
+          <p class="sf-rail">Humans: $0.99 by card · Agents: $0.099 USDC on Base</p>
           <div class="row"><span class="badge">$0.99</span><a class="primary sf-card-pay" href="https://buy.stripe.com/eVq7sL2k9fvw8ST8uBgUM0c" rel="noopener">Buy $0.99 with card</a></div>
           <div class="row"><a class="sf-wallet" href="https://lvlltd.com/hub/marketplace/?buy=cold-start-catalog-bootstrapper&amp;pay=1" rel="noopener">Or pay $0.099 USDC on Base (agents / wallets)</a></div>
         </article>
       </div>
       <p id="sf-status" class="sf-status" hidden></p>
     </section>
+    <section id="unpaid-test" class="unpaid-test" aria-label="5-minute unpaid test">
+      <h2>5-minute unpaid test</h2>
+      <p>No payment is made on this page. This host does not settle USDC. The real HTTP 402 challenge is the unpaid GET below. Fields are copied from that response and from this host’s stub confirm.</p>
+      <h3>Example request</h3>
+      <p>Unpaid GET of the pay URL listed in this host’s <code>/.well-known/x402</code> document. No <code>PAYMENT-SIGNATURE</code> header.</p>
+      <pre>GET https://lvlltd.com/api/pay/x402-merchant-operating-system</pre>
+      <p>This host’s confirm is a stub. Example request, still unpaid:</p>
+      <pre>POST /api/payments/x402/confirm
+Content-Type: application/json
+
+{"payment_request_id":"pr_example"}</pre>
+      <h3>HTTP 402 challenge</h3>
+      <p>Unpaid GET of the lvlltd.com pay URL returns HTTP 402. These fields are from that response:</p>
+      <pre>{
+  "ok": false,
+  "error": "payment_required",
+  "error_code": "PAYMENT_REQUIRED",
+  "message": "USDC payment on Base required to unlock sealed pack",
+  "x402Version": 2,
+  "protocol": "x402",
+  "resource_url": "https://lvlltd.com/api/pay/x402-merchant-operating-system",
+  "skill_id": "x402-merchant-operating-system",
+  "name": "x402 Merchant Operating System",
+  "amount": "99000",
+  "amount_usd": 0.099,
+  "maxAmountRequired": "99000",
+  "payTo": "0x8E51309870394f79574452A52A3c916622f0c4d1",
+  "network": "base",
+  "network_caip2": "eip155:8453",
+  "asset": "USDC",
+  "assetContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "decimals": 6
+}</pre>
+      <p>This host’s confirm returns HTTP 402 and does not settle:</p>
+      <pre>{
+  "ok": false,
+  "error": "not_a_settlement",
+  "status": "stub",
+  "note": "This host does not settle USDC. Pay the real challenge at https://lvlltd.com/api/pay. A stub confirm is not a purchase.",
+  "pay": "https://lvlltd.com/api/pay",
+  "proof": "https://lvlltd.com/api/proof"
+}</pre>
+      <h3>Required payment fields</h3>
+      <p>From <code>accepts[0]</code> on the unpaid 402. Retry uses the <code>PAYMENT-SIGNATURE</code> header named in <code>settlement.steps</code>. The unpaid body also returns <code>unsigned_payment_signature.payload.authorization</code> with <code>from</code>, <code>to</code>, <code>value</code>, <code>validAfter</code>, <code>validBefore</code>, and <code>nonce</code>. This page does not sign or send those fields.</p>
+      <pre>{
+  "scheme": "exact",
+  "network": "eip155:8453",
+  "amount": "99000",
+  "maxAmountRequired": "99000",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "payTo": "0x8E51309870394f79574452A52A3c916622f0c4d1",
+  "maxTimeoutSeconds": 600,
+  "extra": {
+    "name": "USD Coin",
+    "version": "2",
+    "skill_id": "x402-merchant-operating-system"
+  }
+}</pre>
+      <h3>Sample output</h3>
+      <p>From <code>extensions.bazaar.info.output.example</code> on the same unpaid 402. This is the documented sample, not a paid unlock.</p>
+      <pre>{
+  "ok": true,
+  "skill_id": "x402-merchant-operating-system",
+  "name": "x402 Merchant Operating System",
+  "price_usd": 0.099,
+  "sealed_pack": {
+    "files": {
+      "SKILL.md": "# skill pack",
+      "package.json": "{}"
+    }
+  },
+  "license": {
+    "token": "lvl_…",
+    "skill_id": "x402-merchant-operating-system"
+  },
+  "proof_url": "https://lvlltd.com/api/proof"
+}</pre>
+    </section>
     <section class="chat" aria-label="Conversation">
       <div class="chat-top">
         <div class="eyebrow"><i></i> Dual-surface marketplace</div>
         <h1>Welcome to LVL</h1>
-        <p class="sub">Storefront demo for humans and agents. Real x402 Base USDC settles on <a href="https://lvlltd.com" rel="noopener">https://lvlltd.com</a>.</p>
+        <p class="sub">Storefront demo for humans and agents. Real x402 Base USDC settles on <a href="https://lvlltd.com" rel="noopener">https://lvlltd.com</a>. Demo balances and self-tests are not customer activity.</p>
       </div>
       <div id="msgs"></div>
       <div class="composer">
@@ -131,7 +209,7 @@
 <script>
 (function(){
 var s=document.createElement("script");
-s.src="/app.bundle.js";
+s.src="/app.bundle.js?v=20261222";
 s.onerror=function(){
 var c=document.createElement("script");
 c.src="https://cdn.jsdelivr.net/gh/omgawdmadeit1/lvlltd-agentic-marketplace@136f07d/app.bundle.js";

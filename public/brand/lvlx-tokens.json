@@ -1,24 +1,25 @@
 {
   "meta": {
     "name": "LVL X design tokens",
-    "version": "1.0.0",
-    "date": "2026-12-21",
-    "source": "Sampled with Pillow from assets/lvlx-logo-master.png (1024x1024)"
+    "version": "1.1.0",
+    "date": "2026-12-22",
+    "source": "Website & Portfolio Alignment Blueprint, section 5"
   },
   "brand": {
     "charcoal": {
-      "value": "#121114",
-      "note": "Logo background, lower and right areas"
+      "value": "#17191D",
+      "note": "Signature background"
     },
     "charcoalRaised": {
-      "value": "#1A191E"
+      "value": "#292D34",
+      "note": "Elevated surface"
     },
     "charcoalHigh": {
-      "value": "#232229"
+      "value": "#32363E"
     },
     "charcoalTop": {
-      "value": "#292B32",
-      "note": "Lighter top-left background"
+      "value": "#292D34",
+      "note": "Elevated surface"
     },
     "gunmetal": {
       "value": "#3C404A"
@@ -37,26 +38,26 @@
       "value": "#FBFDFE"
     },
     "redNeon": {
-      "value": "#F03F41",
-      "note": "Neon edge light core"
+      "value": "#B52B37",
+      "note": "Signal red for the primary action and small accents only"
     },
     "redHot": {
-      "value": "#FA3E3D"
+      "value": "#B52B37"
     },
     "redDeep": {
-      "value": "#8E0C17",
-      "note": "Deep red underglow"
+      "value": "#9A2430",
+      "note": "Primary hover; white label 7.87:1"
     },
     "redDark": {
-      "value": "#56060D"
+      "value": "#6E1A22"
     },
     "actionRed": {
-      "value": "#C8101E",
-      "note": "Signature primary button fill; white label 5.92:1"
+      "value": "#B52B37",
+      "note": "Signature primary button fill; white label 6.24:1"
     },
     "actionRedTrust": {
-      "value": "#A50F1B",
-      "note": "Trust primary button and accent text; 7.00:1 on #F5F2EC"
+      "value": "#B52B37",
+      "note": "Trust primary button; white label 6.24:1"
     },
     "warmOffWhite": {
       "value": "#F5F2EC",
@@ -64,26 +65,27 @@
     }
   },
   "signature": {
-    "bg": "#121114",
-    "bgRaised": "#1A191E",
-    "bgHigh": "#232229",
-    "bgInset": "#0D0A0C",
+    "bg": "#17191D",
+    "bgRaised": "#292D34",
+    "bgHigh": "#32363E",
+    "bgInset": "#121418",
     "text": "#F2F3F5",
     "textMuted": "#AEB6C2",
     "textFaint": "#8C94A3",
     "heading": "#FBFDFE",
     "border": "rgba(195,205,218,0.16)",
     "borderStrong": "rgba(195,205,218,0.34)",
-    "accent": "#F03F41",
+    "accent": "#B52B37",
     "accentText": "#FF7A76",
-    "accentDeep": "#8E0C17",
-    "buttonPrimaryBg": "#C8101E",
-    "buttonPrimaryBgHover": "#A50F1B",
+    "accentDeep": "#9A2430",
+    "buttonPrimaryBg": "#B52B37",
+    "buttonPrimaryBgHover": "#9A2430",
     "buttonPrimaryText": "#FFFFFF",
     "buttonSecondaryText": "#F2F3F5",
     "buttonSecondaryBorder": "rgba(195,205,218,0.45)",
     "focusRing": "#FBFDFE",
-    "glowRed": "0 0 0 1px rgba(240,63,65,0.55), 0 0 24px rgba(240,63,65,0.28)"
+    "glowRed": "0 0 0 1px rgba(181,43,55,0.55), 0 0 24px rgba(181,43,55,0.28)",
+    "success": "#7FD8A6"
   },
   "trust": {
     "bg": "#F5F2EC",
@@ -93,51 +95,55 @@
     "text": "#17161B",
     "textMuted": "#4A4F5A",
     "textFaint": "#5E626C",
-    "heading": "#121114",
+    "heading": "#17191D",
     "border": "#DCD6CB",
     "borderStrong": "#B9B2A6",
-    "accent": "#A50F1B",
-    "accentText": "#A50F1B",
-    "accentDeep": "#8E0C17",
-    "buttonPrimaryBg": "#A50F1B",
-    "buttonPrimaryBgHover": "#8E0C17",
+    "accent": "#B52B37",
+    "accentText": "#9A2430",
+    "accentDeep": "#9A2430",
+    "buttonPrimaryBg": "#B52B37",
+    "buttonPrimaryBgHover": "#9A2430",
     "buttonPrimaryText": "#FFFFFF",
     "buttonSecondaryBg": "#FFFFFF",
     "buttonSecondaryText": "#17161B",
     "buttonSecondaryBorder": "#8C94A3",
-    "focusRing": "#A50F1B",
+    "focusRing": "#9A2430",
     "glowRed": "none",
-    "headerBg": "#17161B",
-    "headerText": "#F2F3F5"
+    "headerBg": "#17191D",
+    "headerText": "#F2F3F5",
+    "success": "#1F7A4D"
   },
   "contrast": {
     "signature": {
-      "text/bg": 16.95,
-      "textMuted/bg": 9.2,
-      "textFaint/bg": 6.16,
-      "accentText(#FF7A76)/bg": 7.43,
-      "accent(#F03F41)/bg": 4.92,
-      "white/buttonPrimary(#C8101E)": 5.92
+      "text/bg": 15.85,
+      "textMuted/bg": 8.61,
+      "textFaint/bg": 5.77,
+      "accentText(#FF7A76)/bg": 6.95,
+      "white/buttonPrimary(#B52B37)": 6.24,
+      "white/buttonPrimaryHover(#9A2430)": 7.87,
+      "success(#7FD8A6)/bg": 10.29
     },
     "trust": {
       "text/bg": 16.1,
       "textMuted/bg": 7.35,
       "textFaint/bg": 5.46,
-      "accent(#A50F1B)/bg": 7,
-      "white/buttonPrimary(#A50F1B)": 7.82
+      "accentText(#9A2430)/bg": 7.29,
+      "white/buttonPrimary(#B52B37)": 6.24,
+      "white/buttonPrimaryHover(#9A2430)": 7.87
     }
   },
   "typography": {
     "display": {
-      "value": "Rajdhani",
-      "note": "Squared geometric sans, free on Google Fonts; echoes the angular chrome LVL wordmark"
+      "value": "Space Grotesk",
+      "note": "Display face. Replaces Rajdhani."
     },
     "body": {
-      "value": "Inter"
+      "value": "Inter",
+      "note": "Body and UI"
     },
     "mono": {
       "value": "IBM Plex Mono",
-      "note": "Technical labels, developer prices, HUD captions"
+      "note": "Code, hashes, and metadata"
     },
     "scale": {
       "xs": "13px",
@@ -150,9 +156,9 @@
     }
   },
   "shape": {
-    "radiusSm": "4px",
-    "radius": "8px",
-    "radiusLg": "12px",
+    "radiusSm": "8px",
+    "radius": "12px",
+    "radiusLg": "16px",
     "container": "1120px",
     "headerHeight": "72px"
   },
