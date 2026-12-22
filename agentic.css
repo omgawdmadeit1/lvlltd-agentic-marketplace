@@ -1,5 +1,5 @@
 /* LVL X Signature chrome for agentic.lvlltd.com. Visual only. */
-@import url("/brand/lvlx-tokens.css?v=20261222");
+@import url("/brand/lvlx-tokens.css?v=20261222b");
 
 :root {
   --ink: var(--text);
@@ -469,6 +469,7 @@ button.primary:hover,
 
 .composer input {
   flex: 1;
+  min-width: 0;
   min-height: 48px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
@@ -715,6 +716,11 @@ pre.json {
   font-size: 14px;
 }
 
+.unpaid-test code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .unpaid-test pre {
   margin: 0 0 8px;
   padding: 12px;
@@ -725,6 +731,8 @@ pre.json {
   font-size: 12px;
   line-height: 1.45;
   overflow: auto;
+  overflow-x: auto;
+  max-width: 100%;
   max-height: 280px;
   white-space: pre-wrap;
   word-break: break-word;

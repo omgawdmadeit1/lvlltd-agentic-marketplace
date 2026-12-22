@@ -31,11 +31,12 @@ test("storefront UI labels the demo market and links real x402 settlement", () =
     assert.match(html, /Storefront demo/);
     assert.match(html, /href="https:\/\/lvlltd\.com"/);
     assert.match(html, /x402 Base USDC settles on/);
-    assert.match(html, /agentic\.lvlltd\.com · v1\.7 · Humans: \$0\.99 by card · Agents: \$0\.099 USDC on Base/);
+    assert.match(html, /agentic\.lvlltd\.com · v1\.8 · Humans: \$0\.99 by card · Agents: \$0\.099 USDC on Base/);
     assert.match(html, /Humans: \$0\.99 by card/);
     assert.match(html, /Agents: \$0\.099 USDC on Base/);
     assert.match(html, /5-minute unpaid test/);
-    assert.doesNotMatch(html, /v1\.7 · Buy \$0\.99/);
+    assert.doesNotMatch(html, /v1\.7 ·/);
+    assert.doesNotMatch(html, /v1\.8 · Buy \$0\.99/);
     assert.match(html, /id="bal"[^>]*>Demo balance: — USDC</);
     assert.equal(html.match(/Buy \$0\.99 with card/g).length, 2);
     assert.equal(html.match(/Or pay \$0\.099 USDC on Base \(agents \/ wallets\)/g).length, 2);

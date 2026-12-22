@@ -44,8 +44,8 @@ test("unpaid test panel uses real challenge fields and does not invent a payment
     assert.match(html, /"proof_url": "https:\/\/lvlltd\.com\/api\/proof"/);
     assert.match(html, /PAYMENT-SIGNATURE/);
     assert.doesNotMatch(html, /PAYMENT-SIGNATURE:\s*[A-Za-z0-9+/=]{20,}/);
-    assert.match(html, /agentic\.css\?v=20261222/);
-    assert.match(html, /app\.bundle\.js\?v=20261222/);
+    assert.match(html, /agentic\.css\?v=20261222b/);
+    assert.match(html, /app\.bundle\.js\?v=20261222b/);
     assert.match(html, /Space\+Grotesk/);
     assert.doesNotMatch(html, /Rajdhani/);
   }
