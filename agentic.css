@@ -1,5 +1,5 @@
 /* LVL X Signature chrome for agentic.lvlltd.com. Visual only. */
-@import url("/brand/lvlx-tokens.css");
+@import url("/brand/lvlx-tokens.css?v=20261222");
 
 :root {
   --ink: var(--text);
@@ -288,9 +288,9 @@ main {
 .price-card .amount {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: clamp(20px, 2.4vw, 28px);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.15;
   color: var(--heading);
 }
 
@@ -304,13 +304,13 @@ main {
 }
 
 .chat {
-  width: min(720px, 100%);
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
   display: flex;
   flex-direction: column;
   background: var(--bg-raised);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   min-height: min(52dvh, 520px);
 }
@@ -338,7 +338,7 @@ main {
   height: 6px;
   border-radius: 0;
   background: var(--accent);
-  box-shadow: 0 0 10px rgba(240, 63, 65, 0.45);
+  box-shadow: 0 0 10px rgba(181, 43, 55, 0.45);
   display: inline-block;
 }
 
@@ -446,7 +446,7 @@ button.primary,
   color: var(--btn-primary-text);
   font-weight: 600;
   background: var(--btn-primary-bg);
-  box-shadow: 0 0 0 1px rgba(240, 63, 65, 0.35);
+  box-shadow: 0 0 0 1px rgba(181, 43, 55, 0.35);
 }
 
 button.primary:hover,
@@ -664,7 +664,7 @@ pre.json {
   width: 8px;
   height: 8px;
   border-radius: 0;
-  background: var(--success);
+  background: var(--chrome);
   display: inline-block;
   margin-right: 6px;
 }
@@ -682,7 +682,8 @@ pre.json {
   color: var(--text);
 }
 
-.sf-test {
+.sf-test,
+.unpaid-test {
   position: relative;
   left: auto;
   right: auto;
@@ -693,9 +694,52 @@ pre.json {
   margin: 0;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--bg-raised);
   box-shadow: none;
+}
+
+.unpaid-test h2 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+.unpaid-test h3 {
+  margin: 16px 0 6px;
+  font-size: 18px;
+}
+
+.unpaid-test p {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.unpaid-test pre {
+  margin: 0 0 8px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow: auto;
+  max-height: 280px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--chrome);
+}
+
+.demo-label {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
 }
 
 .sf-test h2 {
@@ -727,6 +771,14 @@ pre.json {
   padding: 14px;
   background: var(--bg);
   position: relative;
+}
+
+.price-card,
+.card,
+.sf-test,
+.unpaid-test,
+.chat {
+  border-radius: var(--radius-lg);
 }
 
 .sf-card::before {

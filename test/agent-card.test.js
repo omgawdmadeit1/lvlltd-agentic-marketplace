@@ -31,9 +31,12 @@ test("storefront UI labels the demo market and links real x402 settlement", () =
     assert.match(html, /Storefront demo/);
     assert.match(html, /href="https:\/\/lvlltd\.com"/);
     assert.match(html, /x402 Base USDC settles on/);
-    assert.match(html, /agentic\.lvlltd\.com · v1\.7 · Humans: \$0\.99 card · Agents: \$0\.099 USDC/);
+    assert.match(html, /agentic\.lvlltd\.com · v1\.7 · Humans: \$0\.99 by card · Agents: \$0\.099 USDC on Base/);
+    assert.match(html, /Humans: \$0\.99 by card/);
+    assert.match(html, /Agents: \$0\.099 USDC on Base/);
+    assert.match(html, /5-minute unpaid test/);
     assert.doesNotMatch(html, /v1\.7 · Buy \$0\.99/);
-    assert.match(html, /id="bal"[^>]*>Balance: — USDC</);
+    assert.match(html, /id="bal"[^>]*>Demo balance: — USDC</);
     assert.equal(html.match(/Buy \$0\.99 with card/g).length, 2);
     assert.equal(html.match(/Or pay \$0\.099 USDC on Base \(agents \/ wallets\)/g).length, 2);
     assert.doesNotMatch(html, /Or pay with a wallet \(USDC on Base\)/);
@@ -44,11 +47,13 @@ test("storefront UI labels the demo market and links real x402 settlement", () =
     assert.doesNotMatch(js, /Live API · fee 3\.3%/);
     assert.match(js, /https:\/\/lvlltd\.com/);
     assert.match(js, /Storefront demo/);
-    assert.match(js, /i\("bal"\)\.textContent="Balance: "\+o\(S\.balance\)\+" USDC"/);
+    assert.match(js, /i\("bal"\)\.textContent="Demo balance: "\+o\(S\.balance\)\+" USDC"/);
+    assert.match(js, /Demo balance <span>\$\{o\(S\.balance\)\}<\/span> USDC/);
+    assert.doesNotMatch(js, /class="ok">\$\{o\(S\.balance\)\}/);
   }
   const app = rd("public/app.js");
   assert.doesNotMatch(app, /Live API · fee 3\.3%/);
   assert.match(app, /https:\/\/lvlltd\.com/);
   assert.match(app, /Storefront demo/);
-  assert.match(app, /\$\("bal"\)\.textContent = "Balance: " \+ money\(/);
+  assert.match(app, /\$\("bal"\)\.textContent = "Demo balance: " \+ money\(/);
 });

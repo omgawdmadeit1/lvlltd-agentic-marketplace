@@ -78,7 +78,7 @@ async function refresh() {
     S.orders = orders.orders || [];
     S.me = orders.me || null;
     S.err = null;
-    $("bal").textContent = "Balance: " + money(S.me ? (S.me.balance_usdc ?? S.me.balanceUsdc) : (orders.balance_usdc ?? 250));
+    $("bal").textContent = "Demo balance: " + money(S.me ? (S.me.balance_usdc ?? S.me.balanceUsdc) : (orders.balance_usdc ?? 250));
     render();
   } catch (e) {
     S.err = e.message;
@@ -241,13 +241,13 @@ function handleChat(v) {
   add("user", v);
   const l = v.toLowerCase();
   if (/skill|equip|power/.test(l)) {
-    add("bot", "Skills are live from the catalog. Purchase deducts balance + 3.3% fee; equip after buy.", [{ l: "Browse skills", i: "skills" }]);
+    add("bot", "Demo skills load from this host’s catalog. A demo purchase deducts the demo balance + 3.3% fee; equip after buy. This is not customer activity.", [{ l: "Browse skills", i: "skills" }]);
     go("skills");
   } else if (/sell|list|inventory/.test(l)) {
     add("bot", "Create a listing on the internal market. Fee 3.3% on settlement.", [{ l: "Sell", i: "sell" }]);
     go("sell");
   } else if (/order|history|balance/.test(l)) {
-    add("bot", "Orders and balance come from the live API.", [{ l: "Orders", i: "orders" }]);
+    add("bot", "Demo orders and the demo balance come from this host’s in-memory API. They are not customer activity.", [{ l: "Orders", i: "orders" }]);
     go("orders");
   } else if (/agent|api|bot|machine/.test(l)) {
     add("bot", "Agents start at GET /api/agent — self-describing actions, auctions, skills.", [{ l: "Agent API", i: "agent" }]);
@@ -256,7 +256,7 @@ function handleChat(v) {
     add("bot", "Open auctions and listings from the market engine.", [{ l: "Markets", i: "markets" }]);
     go("markets");
   } else {
-    add("bot", "I can open live markets, skills, sell, or orders — all wired to /api/*.", [
+    add("bot", "I can open the demo markets, skills, sell, or orders on this host. Demo balances are not customer activity.", [
       { l: "Markets", i: "markets" }, { l: "Skills", i: "skills" }, { l: "Sell", i: "sell" }
     ]);
     go("markets");
@@ -271,7 +271,7 @@ $("send").onclick = () => {
 };
 $("in").addEventListener("keydown", (e) => { if (e.key === "Enter") $("send").click(); });
 
-add("bot", "Welcome to LVL — humans converse, agents act. Markets and skills load from the live API.", [
+add("bot", "Welcome to LVL — humans converse, agents act. Demo markets and skills load from this host. Demo balances are not customer activity.", [
   { l: "Markets", i: "markets" }, { l: "Skills", i: "skills" }, { l: "Sell", i: "sell" }
 ]);
 refresh();

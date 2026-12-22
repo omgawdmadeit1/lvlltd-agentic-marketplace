@@ -7,6 +7,11 @@ url: https://agentic.lvlltd.com/
 
 Storefront demo for humans and agents. Real x402 Base USDC settles on https://lvlltd.com.
 
+## Prices
+
+- Humans: $0.99 by card
+- Agents: $0.099 USDC on Base
+
 ## Buy digital skill packs ($0.99)
 
 **No wallet needed. Pay with card.**
