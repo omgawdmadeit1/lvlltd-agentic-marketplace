@@ -78,13 +78,13 @@ function sendHtml(res, status, title, bodyHtml) {
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="robots" content="noindex"/>
 <title>${escapeHtml(title)} - LVL</title>
-<link rel="icon" href="/favicon.svg"/>
+<link rel="icon" href="/brand/favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/brand/lvlx-apple-touch-icon-180.png"/>
+<link rel="stylesheet" href="/agentic.css"/>
 <style>
-body{margin:0;min-height:100dvh;background:#07060c;color:#f6f3ff;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
-a{color:#c4b5fd}h1{margin:0 0 8px;font-size:1.5rem}.muted{color:#a9a0c4;font-size:13px;line-height:1.5}
-.card{max-width:640px;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;background:rgba(255,255,255,.03);margin-top:16px}
-.btn{display:inline-block;border-radius:12px;padding:10px 14px;font-weight:700;text-decoration:none;background:linear-gradient(135deg,#f0abfc,#a78bfa 55%,#38bdf8);color:#120b1f}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;word-break:break-all}
+body{padding:24px}
+.card{max-width:640px;margin-top:16px}
+code{font-family:var(--font-mono);font-size:11px;word-break:break-all}
 </style>
 </head>
 <body>
